@@ -1,0 +1,111 @@
+/* Guide / documentation page styles */
+
+.guide {
+  max-width: 800px;
+}
+
+.guide h1 {
+  font-size: var(--font-size-3xl);
+  color: var(--color-navy);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 2px solid var(--color-teal);
+}
+
+.guide-section {
+  margin-bottom: var(--space-2xl);
+}
+
+.guide-section h2 {
+  font-size: var(--font-size-xl);
+  color: var(--color-navy);
+  margin-bottom: var(--space-md);
+}
+
+.guide-section h3 {
+  font-size: var(--font-size-lg);
+  color: var(--color-gray-700);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.guide-section p {
+  margin-bottom: var(--space-md);
+}
+
+.guide-section ol,
+.guide-section ul {
+  margin-bottom: var(--space-md);
+  padding-left: var(--space-xl);
+}
+
+.guide-section li {
+  margin-bottom: var(--space-sm);
+}
+
+.guide-section pre {
+  margin-bottom: var(--space-md);
+}
+
+.guide-section code {
+  background: var(--color-gray-100);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+.guide-section pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Callouts */
+.callout {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  border-left: 4px solid;
+}
+
+.callout--warning {
+  background: #FFF8E1;
+  border-color: #F9A825;
+  color: var(--color-gray-800);
+}
+
+.callout--info {
+  background: #E3F2FD;
+  border-color: var(--color-navy);
+  color: var(--color-gray-800);
+}
+
+.callout--tip {
+  background: var(--color-diff-added-bg);
+  border-color: var(--color-teal);
+  color: var(--color-gray-800);
+}
+
+/* Tables */
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.guide-table th,
+.guide-table td {
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-border);
+  text-align: left;
+}
+
+.guide-table th {
+  background: var(--color-gray-50);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+}
+
+.guide-table tr:nth-child(even) {
+  background: var(--color-gray-50);
+}

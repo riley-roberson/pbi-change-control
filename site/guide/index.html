@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started — PBI Change Control</title>
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/guide.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="nav__brand">PBI Change Control</a>
+    <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav__links">
+      <li><a href="../diff/index.html">Diff Viewer</a></li>
+      <li><a href="../guide/index.html">Getting Started</a></li>
+      <li><a href="../guide/ci-cd.html">CI/CD</a></li>
+      <li><a href="../guide/git-workflow.html">Git Workflow</a></li>
+    </ul>
+  </nav>
+
+  <main class="main">
+    <div class="container guide">
+      <h1>Getting Started with PBIP + Git</h1>
+
+      <section class="guide-section">
+        <h2>What is PBIP?</h2>
+        <p>Power BI Projects (PBIP) is a format that decomposes your <code>.pbix</code> file into human-readable text files. Instead of one opaque binary, you get a folder structure with separate files for tables, measures, relationships, and more.</p>
+        <p>Combined with TMDL (Tabular Model Definition Language), your semantic model becomes a set of <code>.tmdl</code> files that are easy to diff, review, and merge in Git.</p>
+      </section>
+
+      <section class="guide-section">
+        <h2>Step 1: Enable TMDL Format</h2>
+        <ol>
+          <li>Open <strong>Power BI Desktop</strong></li>
+          <li>Go to <strong>File &rarr; Options and settings &rarr; Options</strong></li>
+          <li>Under <strong>Preview features</strong>, check <strong>"Store semantic model using TMDL format"</strong></li>
+          <li>Restart Power BI Desktop</li>
+        </ol>
+        <div class="callout callout--warning">
+          <strong>Note:</strong> Converting from TMSL to TMDL is a one-way upgrade. Back up your <code>.pbix</code> file first.
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Step 2: Save as Power BI Project</h2>
+        <ol>
+          <li>Open your report in Power BI Desktop</li>
+          <li>Go to <strong>File &rarr; Save as</strong></li>
+          <li>Change the file type to <strong>Power BI Project (*.pbip)</strong></li>
+          <li>Save into your Git repository folder</li>
+        </ol>
+        <p>This creates a folder structure like:</p>
+        <pre><code>MyReport.pbip
+MyReport.Report/
+MyReport.SemanticModel/
+  ├── definition/
+  │   ├── database.tmdl
+  │   ├── tables/
+  │   │   ├── Sales.tmdl
+  │   │   └── Products.tmdl
+  │   ├── relationships.tmdl
+  │   └── expressions.tmdl
+  └── definition.pbism</code></pre>
+      </section>
+
+      <section class="guide-section">
+        <h2>Step 3: Set Up Your Repository</h2>
+        <p>Copy the template files from the <code>templates/</code> folder in this toolkit into your PBIP repository:</p>
+        <ul>
+          <li><strong><code>.gitignore</code></strong> — excludes local settings, caches, and binary files</li>
+          <li><strong><code>.gitattributes</code></strong> — normalizes line endings for <code>.tmdl</code> files</li>
+          <li><strong><code>.tmdl-lint.json</code></strong> — optional linting configuration</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h2>Step 4: Start Collaborating</h2>
+        <p>With your model decomposed into text files, you can now:</p>
+        <ul>
+          <li><strong>Create branches</strong> for model changes</li>
+          <li><strong>Review diffs</strong> to see exactly what changed in each measure, table, or relationship</li>
+          <li><strong>Use pull requests</strong> for change approval before merging to main</li>
+          <li><strong>Set up CI/CD</strong> to automatically validate and summarize changes</li>
+        </ul>
+        <p>See the <a href="git-workflow.html">Git Workflow Guide</a> for detailed branching and review strategies.</p>
+      </section>
+
+      <section class="guide-section">
+        <h2>What TMDL Looks Like</h2>
+        <p>TMDL is a clean, indentation-based syntax — no JSON brackets or XML tags:</p>
+        <pre><code>table Sales
+    measure 'Total Revenue' = SUM(Sales[Amount])
+        formatString: $#,##0.00
+        description: "Sum of all sales amounts"
+
+    column Amount
+        dataType: decimal
+        sourceColumn: Amount
+
+    column ProductID
+        dataType: int64
+        sourceColumn: ProductID</code></pre>
+        <p>Each table, role, and perspective gets its own file, making merge conflicts rare and diffs meaningful.</p>
+      </section>
+
+      <section class="guide-section">
+        <h2>Next Steps</h2>
+        <ul>
+          <li><a href="../diff/index.html">Try the Diff Viewer</a> — paste two TMDL files and see a semantic comparison</li>
+          <li><a href="ci-cd.html">Set up CI/CD</a> — add GitHub Actions to validate and summarize changes automatically</li>
+          <li><a href="git-workflow.html">Git Workflow</a> — branching and review strategies for PBIP repos</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Power BI Change Control Toolkit &mdash; Internal team tooling for PBIP + Git workflows</p>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>

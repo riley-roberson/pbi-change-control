@@ -1,0 +1,11 @@
+relationship Sales_to_Products
+	fromColumn: Sales.ProductID
+	toColumn: Products.ProductID
+	crossFilteringBehavior: oneDirection
+
+relationship Sales_to_Calendar
+	fromColumn: Sales.OrderDate
+	toColumn: 'Calendar'.Date
+	isActive: true
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections

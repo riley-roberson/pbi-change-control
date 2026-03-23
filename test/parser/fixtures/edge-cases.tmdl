@@ -1,0 +1,19 @@
+table 'Edge Cases'
+	lineageTag: ec-001
+
+	measure 'Empty Expression' =
+		formatString: 0
+
+	measure 'Tab	In Name' = 1
+		lineageTag: ec-m2
+
+	column 'Column=Equals'
+		dataType: string
+		sourceColumn: Column=Equals
+		lineageTag: ec-c1
+
+	column SimpleCol
+		dataType: string
+		sourceColumn: SimpleCol
+		summarizeBy: none
+		lineageTag: ec-c2

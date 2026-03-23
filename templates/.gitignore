@@ -1,0 +1,26 @@
+# Power BI Project — .gitignore template
+# Copy this into your PBIP repository root
+
+# User-specific local settings (differs per machine)
+**/.pbi/localSettings.json
+
+# Binary data cache (can be very large)
+**/.pbi/cache.abf
+
+# Optional: pending Power Query changes (may not be ready for team)
+# **/.pbi/unappliedChanges.json
+
+# Legacy binary format — use .pbip instead
+*.pbix
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / editor
+.vs/
+.vscode/settings.json
+*.swp
+*.swo
+*~

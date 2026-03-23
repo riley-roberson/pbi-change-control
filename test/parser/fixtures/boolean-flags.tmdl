@@ -1,0 +1,15 @@
+table Config
+	lineageTag: bf-001
+	isHidden
+	isPrivate
+
+	column InternalID
+		dataType: int64
+		sourceColumn: InternalID
+		isHidden
+		isKey
+		lineageTag: bf-c1
+
+	measure 'Hidden Measure' = 1
+		isHidden
+		lineageTag: bf-m1

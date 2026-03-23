@@ -1,0 +1,8 @@
+perspective 'Sales View'
+	description: "Focused view for sales analysts"
+
+	perspectiveTable Sales
+		perspectiveMeasure 'Total Revenue'
+		perspectiveMeasure 'Order Count'
+		perspectiveColumn Amount
+		perspectiveColumn OrderDate

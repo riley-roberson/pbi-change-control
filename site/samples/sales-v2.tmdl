@@ -1,0 +1,60 @@
+table Sales
+	lineageTag: sales-001
+	description: "Main sales fact table — updated Q2"
+
+	measure 'Total Revenue' =
+		VAR BaseAmount = SUM(Sales[Amount])
+		VAR Discount = SUM(Sales[DiscountAmount])
+		RETURN
+			BaseAmount - Discount
+		formatString: $#,##0.00
+		description: "Net revenue after discounts"
+		lineageTag: m-001
+
+	measure 'Order Count' = COUNTROWS(Sales)
+		formatString: #,##0
+		lineageTag: m-002
+
+	measure 'Average Order Value' =
+		DIVIDE(
+			[Total Revenue],
+			[Order Count],
+			BLANK()
+		)
+		formatString: $#,##0.00
+		description: "Average revenue per order"
+		lineageTag: m-003
+
+	column Amount
+		dataType: decimal
+		formatString: $#,##0.00
+		sourceColumn: Amount
+		lineageTag: c-001
+
+	column DiscountAmount
+		dataType: decimal
+		formatString: $#,##0.00
+		sourceColumn: DiscountAmount
+		lineageTag: c-005
+
+	column ProductID
+		dataType: int64
+		sourceColumn: ProductID
+		lineageTag: c-002
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		sourceColumn: OrderDate
+		lineageTag: c-003
+
+	column Region
+		dataType: string
+		sourceColumn: Region
+		isHidden
+		lineageTag: c-004
+
+	partition Sales = m
+		mode: import
+		source
+			expression: let Source = Sql.Database("server", "db") in Source

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CI/CD Setup — PBI Change Control</title>
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/guide.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="nav__brand">PBI Change Control</a>
+    <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav__links">
+      <li><a href="../diff/index.html">Diff Viewer</a></li>
+      <li><a href="../guide/index.html">Getting Started</a></li>
+      <li><a href="../guide/ci-cd.html">CI/CD</a></li>
+      <li><a href="../guide/git-workflow.html">Git Workflow</a></li>
+    </ul>
+  </nav>
+
+  <main class="main">
+    <div class="container guide">
+      <h1>CI/CD Setup</h1>
+
+      <section class="guide-section">
+        <h2>Overview</h2>
+        <p>This toolkit provides three GitHub Actions workflows to automate your Power BI change control process:</p>
+        <ol>
+          <li><strong>TMDL Validation</strong> — validates syntax and naming conventions on every push/PR</li>
+          <li><strong>PR Change Summary</strong> — auto-comments PRs with a human-readable summary of model changes</li>
+          <li><strong>Pages Deployment</strong> — deploys this toolkit site to GitHub Pages</li>
+        </ol>
+      </section>
+
+      <section class="guide-section">
+        <h2>1. TMDL Validation Workflow</h2>
+        <p>This workflow runs on every push and pull request that modifies <code>.tmdl</code> files. It checks:</p>
+        <ul>
+          <li><strong>Syntax validity</strong> — ensures all TMDL files parse correctly</li>
+          <li><strong>Naming conventions</strong> — enforces configurable rules (e.g., PascalCase tables, camelCase measures)</li>
+        </ul>
+        <p>Validation errors appear as inline annotations in the GitHub PR diff view.</p>
+
+        <h3>Setup</h3>
+        <ol>
+          <li>Copy <code>.github/workflows/tmdl-validate.yml</code> into your PBIP repo</li>
+          <li>Copy the <code>scripts/</code> folder and <code>site/js/tmdl-parser.js</code></li>
+          <li>Optionally add a <code>.tmdl-lint.json</code> config file (see <code>templates/.tmdl-lint.json</code>)</li>
+        </ol>
+
+        <h3>Configuration</h3>
+        <p>Create a <code>.tmdl-lint.json</code> file in your repo root:</p>
+        <pre><code>{
+  "naming": {
+    "table": "PascalCase",
+    "column": "PascalCase",
+    "measure": "PascalCase",
+    "role": "PascalCase"
+  },
+  "rules": {
+    "require-measure-descriptions": false,
+    "require-column-descriptions": false,
+    "max-measure-length": 500
+  }
+}</code></pre>
+      </section>
+
+      <section class="guide-section">
+        <h2>2. PR Change Summary Workflow</h2>
+        <p>When a pull request modifies TMDL files, this workflow automatically posts (or updates) a comment with:</p>
+        <ul>
+          <li>A summary of added, modified, and removed objects</li>
+          <li>Details of property changes for each modified object</li>
+          <li>Expression diffs for changed measures</li>
+        </ul>
+        <p>The comment uses a hidden HTML marker to update itself instead of creating duplicates.</p>
+
+        <h3>Setup</h3>
+        <ol>
+          <li>Copy <code>.github/workflows/pr-change-summary.yml</code> into your PBIP repo</li>
+          <li>Ensure the workflow has <code>pull-requests: write</code> permission</li>
+        </ol>
+      </section>
+
+      <section class="guide-section">
+        <h2>3. Pages Deployment</h2>
+        <p>The toolkit site deploys automatically from the <code>site/</code> folder on push to <code>main</code>. No build step required.</p>
+        <p>To enable:</p>
+        <ol>
+          <li>Go to your repo's <strong>Settings &rarr; Pages</strong></li>
+          <li>Set <strong>Source</strong> to <strong>GitHub Actions</strong></li>
+          <li>The <code>deploy-pages.yml</code> workflow handles the rest</li>
+        </ol>
+      </section>
+
+      <section class="guide-section">
+        <h2>Required Permissions</h2>
+        <p>The workflows need these GitHub token permissions:</p>
+        <table class="guide-table">
+          <thead>
+            <tr><th>Workflow</th><th>Permission</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>TMDL Validate</td><td><code>contents: read</code></td><td>Read repo files</td></tr>
+            <tr><td>PR Change Summary</td><td><code>pull-requests: write</code></td><td>Post/update PR comments</td></tr>
+            <tr><td>Pages Deploy</td><td><code>pages: write</code></td><td>Deploy to GitHub Pages</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Power BI Change Control Toolkit &mdash; Internal team tooling for PBIP + Git workflows</p>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>

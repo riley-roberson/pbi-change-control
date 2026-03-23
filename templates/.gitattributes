@@ -1,0 +1,13 @@
+# Line ending normalization for TMDL and related files
+# Ensures consistent line endings across Windows/Mac/Linux
+
+*.tmdl text eol=lf
+*.pbism text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+
+# Binary files — don't try to diff
+*.pbix binary
+*.abf binary

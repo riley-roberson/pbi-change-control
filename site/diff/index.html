@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMDL Diff Viewer — PBI Change Control</title>
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/diff.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="nav__brand">PBI Change Control</a>
+    <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav__links">
+      <li><a href="../diff/index.html">Diff Viewer</a></li>
+      <li><a href="../guide/index.html">Getting Started</a></li>
+      <li><a href="../guide/ci-cd.html">CI/CD</a></li>
+      <li><a href="../guide/git-workflow.html">Git Workflow</a></li>
+    </ul>
+  </nav>
+
+  <main class="main">
+    <div class="container">
+      <h1>TMDL Diff Viewer</h1>
+      <p class="diff-intro">Paste, upload, or drag-and-drop two TMDL files to see a semantic diff of your model changes.</p>
+
+      <div class="diff-toolbar">
+        <button id="btn-compare" class="btn btn--accent">Compare</button>
+        <button id="btn-load-sample" class="btn btn--outline">Load Sample</button>
+        <button id="btn-clear" class="btn btn--outline">Clear</button>
+        <button id="btn-copy-md" class="btn btn--outline" disabled>Copy Summary as Markdown</button>
+        <button id="btn-swap" class="btn btn--outline" title="Swap left and right">&#8646; Swap</button>
+      </div>
+
+      <div class="diff-panels">
+        <div class="diff-panel">
+          <label class="diff-panel__label" for="input-before">
+            Before (old)
+            <span class="diff-panel__actions">
+              <button class="btn btn--sm btn--outline" data-upload="before">Upload</button>
+            </span>
+          </label>
+          <textarea id="input-before" class="diff-panel__textarea" placeholder="Paste TMDL here, or drag a .tmdl file..." spellcheck="false"></textarea>
+          <input type="file" id="file-before" accept=".tmdl" hidden>
+        </div>
+        <div class="diff-panel">
+          <label class="diff-panel__label" for="input-after">
+            After (new)
+            <span class="diff-panel__actions">
+              <button class="btn btn--sm btn--outline" data-upload="after">Upload</button>
+            </span>
+          </label>
+          <textarea id="input-after" class="diff-panel__textarea" placeholder="Paste TMDL here, or drag a .tmdl file..." spellcheck="false"></textarea>
+          <input type="file" id="file-after" accept=".tmdl" hidden>
+        </div>
+      </div>
+
+      <div id="diff-errors" class="diff-errors" hidden></div>
+      <div id="diff-results" class="diff-results" hidden></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Power BI Change Control Toolkit &mdash; Internal team tooling for PBIP + Git workflows</p>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script type="module" src="../js/diff-viewer.js"></script>
+</body>
+</html>

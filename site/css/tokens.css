@@ -1,0 +1,97 @@
+/* Design Tokens — derived from Brand Colors.png */
+:root {
+  /* Brand Colors (Pantone equivalents) */
+  --color-navy:       #1B365D;  /* 534C  — primary dark */
+  --color-slate:      #5F8A8B;  /* 7475C — secondary muted */
+  --color-teal:       #00B388;  /* 3285C — accent / success */
+  --color-berry:      #A4123F;  /* 703C  — accent / danger */
+
+  /* Extended palette */
+  --color-navy-light:   #2A4A7A;
+  --color-navy-dark:    #0F2240;
+  --color-slate-light:  #7BA3A4;
+  --color-slate-dark:   #476869;
+  --color-teal-light:   #33C9A4;
+  --color-teal-dark:    #008F6B;
+  --color-berry-light:  #C4285A;
+  --color-berry-dark:   #7D0E30;
+
+  /* Neutrals */
+  --color-white:      #FFFFFF;
+  --color-gray-50:    #F8F9FA;
+  --color-gray-100:   #F1F3F5;
+  --color-gray-200:   #E9ECEF;
+  --color-gray-300:   #DEE2E6;
+  --color-gray-400:   #CED4DA;
+  --color-gray-500:   #ADB5BD;
+  --color-gray-600:   #868E96;
+  --color-gray-700:   #495057;
+  --color-gray-800:   #343A40;
+  --color-gray-900:   #212529;
+
+  /* Semantic colors */
+  --color-bg:         var(--color-white);
+  --color-surface:    var(--color-gray-50);
+  --color-border:     var(--color-gray-300);
+  --color-text:       var(--color-gray-900);
+  --color-text-muted: var(--color-gray-600);
+  --color-link:       var(--color-navy);
+  --color-link-hover: var(--color-navy-light);
+  --color-primary:    var(--color-navy);
+  --color-accent:     var(--color-teal);
+  --color-danger:     var(--color-berry);
+
+  /* Diff colors */
+  --color-diff-added-bg:      #E6F9F1;
+  --color-diff-added-border:  var(--color-teal);
+  --color-diff-removed-bg:    #FDE8EE;
+  --color-diff-removed-border: var(--color-berry);
+  --color-diff-modified-bg:   #FFF3E0;
+  --color-diff-modified-border: #E68A00;
+  --color-diff-added-line:    #D4F5E6;
+  --color-diff-removed-line:  #FBDBE3;
+
+  /* Typography */
+  --font-sans:  'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono:  'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  --font-size-xs:   0.75rem;
+  --font-size-sm:   0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg:   1.125rem;
+  --font-size-xl:   1.25rem;
+  --font-size-2xl:  1.5rem;
+  --font-size-3xl:  2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold:   700;
+  --line-height:    1.6;
+
+  /* Spacing */
+  --space-xs:   0.25rem;
+  --space-sm:   0.5rem;
+  --space-md:   1rem;
+  --space-lg:   1.5rem;
+  --space-xl:   2rem;
+  --space-2xl:  3rem;
+  --space-3xl:  4rem;
+
+  /* Borders */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-full: 9999px;
+  --border-width: 1px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md:  0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg:  0 10px 15px rgba(0, 0, 0, 0.1);
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 60px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}

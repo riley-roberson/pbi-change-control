@@ -1,0 +1,11 @@
+table Calculations
+	lineageTag: calc-001
+
+	measure 'Complex Calc' = ```
+		VAR x = [Total Revenue]
+		VAR y = [Order Count]
+		RETURN
+			DIVIDE(x, y, 0)
+		```
+		formatString: $#,##0.00
+		lineageTag: calc-m1

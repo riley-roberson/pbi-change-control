@@ -1,0 +1,8 @@
+role 'Sales Manager'
+	modelPermission: read
+	description: "Access to sales data only"
+
+	tablePermission Sales = [Region] = "East"
+
+role Admin
+	modelPermission: administrator

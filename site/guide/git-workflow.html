@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git Workflow — PBI Change Control</title>
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/guide.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="nav__brand">PBI Change Control</a>
+    <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav__links">
+      <li><a href="../diff/index.html">Diff Viewer</a></li>
+      <li><a href="../guide/index.html">Getting Started</a></li>
+      <li><a href="../guide/ci-cd.html">CI/CD</a></li>
+      <li><a href="../guide/git-workflow.html">Git Workflow</a></li>
+    </ul>
+  </nav>
+
+  <main class="main">
+    <div class="container guide">
+      <h1>PBIP + Git Workflow</h1>
+
+      <section class="guide-section">
+        <h2>Branching Strategy</h2>
+        <p>We recommend a simple trunk-based workflow:</p>
+        <ul>
+          <li><strong><code>main</code></strong> — always deployable, reflects production model</li>
+          <li><strong>Feature branches</strong> — short-lived branches for model changes (e.g., <code>feat/add-revenue-measures</code>)</li>
+        </ul>
+        <p>Keep branches short-lived. TMDL files rarely cause merge conflicts when changes touch different tables, but long-lived branches increase the risk.</p>
+      </section>
+
+      <section class="guide-section">
+        <h2>Making Changes</h2>
+        <ol>
+          <li>Create a feature branch from <code>main</code></li>
+          <li>Open the <code>.pbip</code> file in Power BI Desktop — it reads the decomposed files</li>
+          <li>Make your model changes (add measures, modify tables, etc.)</li>
+          <li>Save in Power BI Desktop — it writes back to the individual TMDL files</li>
+          <li>Review the changes in Git (<code>git diff</code>) or use the <a href="../diff/index.html">Diff Viewer</a></li>
+          <li>Commit with a descriptive message following <a href="https://www.conventionalcommits.org/">conventional commits</a></li>
+          <li>Push and open a pull request</li>
+        </ol>
+      </section>
+
+      <section class="guide-section">
+        <h2>Reviewing Pull Requests</h2>
+        <p>When reviewing TMDL changes in a PR:</p>
+        <ul>
+          <li>The <strong>PR Change Summary</strong> workflow will auto-comment with a structured breakdown of what changed</li>
+          <li>GitHub's built-in diff works well for TMDL files since they're plain text</li>
+          <li>For complex changes, copy the before/after TMDL into the <a href="../diff/index.html">Diff Viewer</a> for a richer semantic view</li>
+        </ul>
+
+        <h3>What to Look For</h3>
+        <ul>
+          <li><strong>Measure logic</strong> — does the DAX expression look correct?</li>
+          <li><strong>Naming consistency</strong> — do new objects follow the team's naming conventions?</li>
+          <li><strong>Unintended changes</strong> — Power BI Desktop sometimes modifies formatting or metadata; flag these</li>
+          <li><strong>Missing descriptions</strong> — important measures should have descriptions for documentation</li>
+          <li><strong>Relationship changes</strong> — cross-filter direction and cardinality should be intentional</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h2>Handling Merge Conflicts</h2>
+        <p>TMDL's one-file-per-table design makes conflicts rare. When they do occur:</p>
+        <ol>
+          <li>Conflicts usually happen in the same table file — open it and resolve as you would any text merge</li>
+          <li><strong>Watch indentation</strong> — TMDL uses indentation for nesting. Broken indentation will cause parse errors.</li>
+          <li>After resolving, validate with <code>npm run validate</code> before committing</li>
+          <li>Consider opening the resolved file in Power BI Desktop to verify it loads correctly</li>
+        </ol>
+        <div class="callout callout--info">
+          <strong>Tip:</strong> If two people modify different measures within the same table, Git can usually auto-merge since the measures are separate indented blocks.
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Files to Never Commit</h2>
+        <p>The provided <code>.gitignore</code> template handles this, but for reference:</p>
+        <table class="guide-table">
+          <thead>
+            <tr><th>File</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.pbi/localSettings.json</code></td><td>User-specific settings, differs per machine</td></tr>
+            <tr><td><code>.pbi/cache.abf</code></td><td>Binary data cache, can be very large</td></tr>
+            <tr><td><code>*.pbix</code></td><td>Binary format — use <code>.pbip</code> instead</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="guide-section">
+        <h2>Commit Message Convention</h2>
+        <p>Use <a href="https://www.conventionalcommits.org/">conventional commits</a> for clear history:</p>
+        <pre><code>feat: add Total Revenue measure to Sales table
+fix: correct cross-filter direction on Product relationship
+refactor: rename OrderDate columns for consistency
+docs: add description to key measures</code></pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Power BI Change Control Toolkit &mdash; Internal team tooling for PBIP + Git workflows</p>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>

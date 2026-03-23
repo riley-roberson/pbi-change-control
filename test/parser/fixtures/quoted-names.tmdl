@@ -1,0 +1,14 @@
+table 'My Special Table'
+	lineageTag: q-001
+
+	measure 'Revenue (YTD)' = TOTALYTD([Total Revenue], 'Calendar'[Date])
+		formatString: $#,##0.00
+		lineageTag: q-m1
+
+	measure 'Name with ''Quotes''' = 42
+		lineageTag: q-m2
+
+	column 'Column With Spaces'
+		dataType: string
+		sourceColumn: Column With Spaces
+		lineageTag: q-c1

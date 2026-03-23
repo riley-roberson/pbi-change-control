@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI Change Control Toolkit</title>
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav__brand">PBI Change Control</a>
+    <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav__links">
+      <li><a href="diff/index.html">Diff Viewer</a></li>
+      <li><a href="guide/index.html">Getting Started</a></li>
+      <li><a href="guide/ci-cd.html">CI/CD</a></li>
+      <li><a href="guide/git-workflow.html">Git Workflow</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1 class="hero__title">Power BI Change Control Toolkit</h1>
+    <p class="hero__subtitle">Review, diff, and validate TMDL semantic model changes with confidence. Built for teams using PBIP + Git.</p>
+  </section>
+
+  <main class="main">
+    <div class="container">
+      <div class="card-grid">
+
+        <a href="diff/index.html" class="card">
+          <div class="card__icon">&#128269;</div>
+          <div class="card__title">TMDL Diff Viewer</div>
+          <div class="card__desc">
+            Paste or upload two TMDL files and get a semantic, human-readable diff. See exactly which measures, columns, and properties changed.
+          </div>
+          <div class="card__link">Open Diff Viewer &rarr;</div>
+        </a>
+
+        <a href="guide/index.html" class="card">
+          <div class="card__icon">&#128218;</div>
+          <div class="card__title">Getting Started</div>
+          <div class="card__desc">
+            Learn how to enable PBIP format, set up your repo, and start version-controlling Power BI semantic models.
+          </div>
+          <div class="card__link">Read the Guide &rarr;</div>
+        </a>
+
+        <a href="guide/ci-cd.html" class="card">
+          <div class="card__icon">&#9881;</div>
+          <div class="card__title">CI/CD Setup</div>
+          <div class="card__desc">
+            Automate TMDL validation, linting, and PR change summaries with ready-to-use GitHub Actions workflows.
+          </div>
+          <div class="card__link">Set Up CI/CD &rarr;</div>
+        </a>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Power BI Change Control Toolkit &mdash; Internal team tooling for PBIP + Git workflows</p>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

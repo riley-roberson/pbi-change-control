@@ -1,0 +1,15 @@
+table Products
+	lineageTag: desc-001
+	/// This table contains the product master data.
+	/// It includes product names, categories, and prices.
+
+	column ProductName
+		dataType: string
+		sourceColumn: ProductName
+		lineageTag: desc-c1
+		/// The display name of the product.
+
+	measure 'Avg Price' = AVERAGE(Products[Price])
+		lineageTag: desc-m1
+		/// Calculates the average product price
+		/// across all products in the model.

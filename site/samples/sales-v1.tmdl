@@ -1,0 +1,39 @@
+table Sales
+	lineageTag: sales-001
+	description: "Main sales fact table"
+
+	measure 'Total Revenue' = SUM(Sales[Amount])
+		formatString: $#,##0.00
+		description: "Sum of all sales amounts"
+		lineageTag: m-001
+
+	measure 'Order Count' = COUNTROWS(Sales)
+		formatString: #,##0
+		lineageTag: m-002
+
+	column Amount
+		dataType: decimal
+		formatString: $#,##0.00
+		sourceColumn: Amount
+		lineageTag: c-001
+
+	column ProductID
+		dataType: int64
+		sourceColumn: ProductID
+		lineageTag: c-002
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		sourceColumn: OrderDate
+		lineageTag: c-003
+
+	column Region
+		dataType: string
+		sourceColumn: Region
+		lineageTag: c-004
+
+	partition Sales = m
+		mode: import
+		source
+			expression: let Source = Sql.Database("server", "db") in Source

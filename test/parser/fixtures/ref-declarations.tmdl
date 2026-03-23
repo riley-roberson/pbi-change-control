@@ -1,0 +1,16 @@
+table Sales
+	lineageTag: ref-001
+
+	column ProductID
+		dataType: int64
+		sourceColumn: ProductID
+		lineageTag: ref-c1
+
+	column CustomerID
+		dataType: int64
+		sourceColumn: CustomerID
+		lineageTag: ref-c2
+
+ref table Sales
+	ref column ProductID
+	ref column CustomerID

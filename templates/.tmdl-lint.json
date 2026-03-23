@@ -1,0 +1,13 @@
+{
+  "naming": {
+    "table": "PascalCase",
+    "column": "PascalCase",
+    "measure": "PascalCase",
+    "role": "PascalCase"
+  },
+  "rules": {
+    "require-measure-descriptions": false,
+    "require-column-descriptions": false,
+    "max-measure-length": 500
+  }
+}

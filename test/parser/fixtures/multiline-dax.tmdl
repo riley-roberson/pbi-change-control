@@ -1,0 +1,23 @@
+table Metrics
+	lineageTag: met-001
+
+	measure 'Year Over Year Growth' =
+		VAR CurrentYear = [Total Revenue]
+		VAR PriorYear =
+			CALCULATE(
+				[Total Revenue],
+				SAMEPERIODLASTYEAR('Calendar'[Date])
+			)
+		RETURN
+			DIVIDE(
+				CurrentYear - PriorYear,
+				PriorYear,
+				BLANK()
+			)
+		formatString: 0.0%
+		description: "Calculates year-over-year growth"
+		lineageTag: met-m1
+
+	measure 'Simple Measure' = SUM(Sales[Amount])
+		formatString: $#,##0
+		lineageTag: met-m2

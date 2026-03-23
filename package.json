@@ -1,0 +1,19 @@
+{
+  "name": "pbi-change-control",
+  "version": "1.0.0",
+  "description": "Power BI Change Control Toolkit — TMDL diff viewer and CI/CD helpers",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/**/*.test.mjs",
+    "test:parser": "node --test test/parser/*.test.mjs",
+    "test:ci": "node --test test/ci/*.test.mjs",
+    "validate": "node scripts/validate-tmdl.mjs",
+    "pr-summary": "node scripts/generate-pr-summary.mjs"
+  },
+  "keywords": ["power-bi", "tmdl", "pbip", "diff", "version-control"],
+  "license": "UNLICENSED",
+  "private": true
+}
